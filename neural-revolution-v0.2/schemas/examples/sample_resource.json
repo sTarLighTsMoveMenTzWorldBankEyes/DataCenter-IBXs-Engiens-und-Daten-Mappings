@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0.0",
+  "resource_id": "urn:nr:accelerator:photonic-module:pilot-01",
+  "resource_type": "accelerator",
+  "name": "Dediziertes Photonisches Chip-Modul (Pilot-Slot 01)",
+  "description": "Herstellerneutrales beschreibbares Slot-Modul für Matrix-, Nichtlinear- und DFT/FFT-Benchmarks auf europäischer Bare-Metal-Infrastruktur.",
+  "capabilities": ["matrix-mul", "nonlinear-eval", "dft-fft", "telemetry-export"],
+  "interfaces": [
+    {
+      "protocol": "https",
+      "endpoint": "https://127.0.0.1:8443/api/v2/modules/pilot-01",
+      "auth_mode": "mtls"
+    },
+    {
+      "protocol": "ipc",
+      "endpoint": "unix:///run/neural-revolution/pilot-01.sock",
+      "auth_mode": "policy-token"
+    }
+  ],
+  "dependencies": [
+    "urn:nr:compute:baremetal-host:eu-slot-01",
+    "urn:nr:network:overlay-node:gw-01"
+  ],
+  "room_id": "room:photonic-pilot-01",
+  "location": "eu-de-baremetal-iso27001",
+  "capacity": {
+    "slots": { "value": 1, "unit": "count" },
+    "power": { "value": 150, "unit": "W" }
+  },
+  "utilization": {
+    "slots": { "value": 0, "unit": "count", "measured_at": "2026-12-25T23:50:00Z" },
+    "power": { "value": 0, "unit": "W", "measured_at": "2026-12-25T23:50:00Z" }
+  },
+  "quotas": {
+    "max_concurrent_jobs": 2,
+    "max_memory_mib": 16384,
+    "max_power_watts": 150,
+    "priority_class": "normal"
+  },
+  "energy_profile": {
+    "power_source": "grid-eu",
+    "idle_watts": 0,
+    "peak_watts": 150,
+    "wh_per_task_baseline": 0,
+    "measurement_method": "unmeasured"
+  },
+  "security_policy": {
+    "classification": "internal",
+    "allowed_roles": ["pilot-researcher", "platform-operator"],
+    "requires_human_approval": true,
+    "isolation_mode": "container"
+  },
+  "provenance": {
+    "source": "https://github.com/sTarLighTsMoveMenTzWorldBankEyes/DataCenter-IBXs-Engiens-und-Daten-Mappings/blob/792ba2496de64d0a90a1242112d0e42b67865f6f/README.md",
+    "sha256": "3ccbb868dfc1632a3ae74480736be177105251b194fb7ca4854accf59d4666e9",
+    "timestamp_utc": "2026-12-25T23:50:00Z",
+    "spdx_license": "EUPL-1.2",
+    "verification_level": "hash-only"
+  },
+  "retention_policy": {
+    "data_class": "public-open-science",
+    "retention_days": 3650,
+    "deletion_mode": "archive-immutable",
+    "legal_basis": "open-science-eupl-1.2"
+  },
+  "status": "planned",
+  "stoe_state": "registered",
+  "version": "0.2.0",
+  "owner": "daniel-pohl",
+  "lifecycle": "pilot",
+  "extensions": {
+    "host_sdk_python": true,
+    "host_sdk_cpp": true
+  }
+}

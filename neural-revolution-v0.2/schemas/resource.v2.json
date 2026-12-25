@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neural-revolution.local/schemas/resource.v2.json",
+  "title": "UniversalResourceV2",
+  "description": "Strict resource descriptor for digital and physical modules in NEURAL REVOLUTION v0.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "resource_id",
+    "resource_type",
+    "name",
+    "capabilities",
+    "interfaces",
+    "status",
+    "stoe_state",
+    "version",
+    "owner",
+    "security_policy",
+    "provenance",
+    "retention_policy"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^urn:nr:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9._-]+$"
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "nfc_tag", "device", "storage", "memory", "cpu", "gpu", "accelerator",
+        "software", "agent", "data", "network", "energy", "material", "product", "media", "service"
+      ]
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["protocol", "endpoint", "auth_mode"],
+        "properties": {
+          "protocol": { "type": "string", "enum": ["https", "http-local", "grpc", "ipc", "mcp", "mqtt", "nfc-ndef", "fido2", "wireguard"] },
+          "endpoint": { "type": "string", "minLength": 1 },
+          "auth_mode": { "type": "string", "enum": ["none-public-read", "mtls", "oauth2", "vc-vp", "fido2-webauthn", "hmac-local", "policy-token"] }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^urn:nr:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9._-]+$" },
+      "uniqueItems": true
+    },
+    "room_id": { "type": "string", "pattern": "^room:[a-z0-9._-]+$" },
+    "location": { "type": "string" },
+    "capacity": { "$ref": "#/$defs/TypedMeasurements" },
+    "utilization": { "$ref": "#/$defs/TypedMeasurements" },
+    "quotas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_concurrent_jobs": { "type": "integer", "minimum": 1 },
+        "max_memory_mib": { "type": "integer", "minimum": 1 },
+        "max_power_watts": { "type": "number", "minimum": 0 },
+        "priority_class": { "type": "string", "enum": ["low", "normal", "high", "critical"] }
+      }
+    },
+    "energy_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "power_source": { "type": "string", "enum": ["grid-eu", "renewable-certified", "battery", "inductive-reader-field", "mixed", "unknown"] },
+        "idle_watts": { "type": "number", "minimum": 0 },
+        "peak_watts": { "type": "number", "minimum": 0 },
+        "wh_per_task_baseline": { "type": "number", "minimum": 0 },
+        "measurement_method": { "type": "string", "enum": ["hardware-sensor", "pdu-meter", "vendor-datasheet", "unmeasured"] }
+      }
+    },
+    "security_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "requires_human_approval", "allowed_roles"],
+      "properties": {
+        "classification": { "type": "string", "enum": ["public", "internal", "restricted", "critical"] },
+        "allowed_roles": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "requires_human_approval": { "type": "boolean" },
+        "isolation_mode": { "type": "string", "enum": ["process", "container", "vm", "airgapped", "read-only"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "sha256", "timestamp_utc", "spdx_license", "verification_level"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "spdx_license": { "type": "string", "minLength": 1 },
+        "verification_level": {
+          "type": "string",
+          "enum": ["hash-only", "signed-artifact", "slsa-attested", "unverified"],
+          "description": "Distinguishes bare SHA-256 integrity from cryptographic origin verification."
+        },
+        "signature_ref": { "type": "string" },
+        "signer_id": { "type": "string" },
+        "sbom_ref": { "type": "string" }
+      }
+    },
+    "retention_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_class", "retention_days", "deletion_mode"],
+      "properties": {
+        "data_class": { "type": "string", "enum": ["public-open-science", "operational-telemetry", "audit-log", "personal-gdpr", "ephemeral"] },
+        "retention_days": { "type": "integer", "minimum": 0 },
+        "deletion_mode": { "type": "string", "enum": ["crypto-shred", "secure-erase", "archive-immutable", "auto-expire"] },
+        "legal_basis": { "type": "string" }
+      }
+    },
+    "status": { "type": "string", "enum": ["online", "degraded", "offline", "maintenance", "planned"] },
+    "stoe_state": { "type": "string", "enum": ["registered", "active", "idle", "suspended", "quarantined", "retired"] },
+    "version": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "lifecycle": { "type": "string", "enum": ["concept", "prototype", "pilot", "production", "deprecated", "archived"] },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+    }
+  },
+  "$defs": {
+    "TypedMeasurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_cores": { "$ref": "#/$defs/Metric" },
+        "memory": { "$ref": "#/$defs/Metric" },
+        "storage": { "$ref": "#/$defs/Metric" },
+        "bandwidth": { "$ref": "#/$defs/Metric" },
+        "power": { "$ref": "#/$defs/Metric" },
+        "compute_ops": { "$ref": "#/$defs/Metric" },
+        "latency": { "$ref": "#/$defs/Metric" },
+        "slots": { "$ref": "#/$defs/Metric" }
+      }
+    },
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "unit": {
+          "type": "string",
+          "enum": ["count", "vcpu", "MiB", "GiB", "TiB", "Mbps", "Gbps", "W", "kW", "Wh", "ms", "us", "OPS", "GOPS", "pct"]
+        },
+        "measured_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

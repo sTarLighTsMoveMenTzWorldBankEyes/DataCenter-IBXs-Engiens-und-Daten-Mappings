@@ -1,0 +1,18 @@
+Betreff: Einpflegung eines eigenen photonischen Chip-Moduls in „NEURAL REVOLUTION – Universal Resource & Data Orchestration“ auf souveräner europäischer Bare-Metal-Infrastruktur
+
+Sehr geehrte Damen und Herren der Generaldirektion Forschung und Innovation (https://research-and-innovation.ec.europa.eu/),
+
+im Einklang mit Europas Zielen für technologische Souveränität, energieeffiziente KI-Infrastrukturen, Open Science und resiliente Photonik-Wertschöpfungsketten reiche ich diese Bewerbungseinpflegung für die Entwicklung und Validierung eines eigenen, dedizierten photonischen Chip-Moduls auf souveräner europäischer Bare-Metal-Infrastruktur (ISO 27001, DSGVO) ein.
+
+1. Architekturrahmen: NEURAL REVOLUTION
+Das Vorhaben verbindet physische Beschleunigerhardware mit der EUPL-1.2-Referenzarchitektur „DataCenter-IBXs-Engiens-und-Daten-Mappings“ (https://github.com/sTarLighTsMoveMenTzWorldBankEyes/DataCenter-IBXs-Engiens-und-Daten-Mappings, Release v2.4.0, Zenodo-DOI: 10.5281/zenodo.24575367, Software Heritage: swh:1:snp:24adf0b5f338ac7cf4db2fca97d5e7ddb707a96e). Über Bare-Metal-Provisionierung (Tinkerbell, OpenStack Ironic 26.1.6) und die modulare Universal Resource Registry werden Ressourcen auf Steckplatz- und Hardware-ID-Ebene verwaltet (Kernmodule: GEOMETROPOLIS, SYMBOLMATRIX, NAVI_ON_CORE, CROSS_LINE, STELLARNET, DATA_LAKE_WELLENKERN, STRINGLAYNE, ADR/HPC, QUANTA_ORCHESTRA, SYNKRONOS, ECHOLOOP, BACKLINKS). Statt isolierter Einzelsysteme entsteht eine interoperable Universal Streamline Engine mit getrennter Data-, Control- und Resource-Plane.
+
+2. Physische Klarheit, Security & GreenTech
+Die Architektur trennt klar zwischen ressourcenarmem Auslösen (z. B. passiver NFC-/QR-Trigger über ein aktives Lesegerät) und realer Rechen- sowie Energieversorgung. Zugriffssicherheit folgt Zero-Trust-Prinzipien (kryptografische Identitätsprüfung, W3C Verifiable Credentials, minimale Rechte, menschliche Freigaben für kritische Aktionen, OpenTelemetry-Audit). Der Betriebszyklus „Steady Forward – 3 Steps Green (ACTIVATE, SUMMON, BIND), 3 Steps Evergreen (BUILD, REFLECT, IMMORTALIZE)“ zielt auf messbare Abfall- und Energievermeidung statt unphysikalischer Versprechen.
+
+3. Pilot-Workloads & europäischer Mehrwert (10 Wochen)
+Über Python, C/C++ und PyTorch werden auf öffentlichen/anonymisierten Topologie- und Routing-Daten drei Workloads gegen CPU-/Simulations-Baselines getestet: Matrixmultiplikationen, nichtlineares Evidence-Scoring und DFT/FFT-Zeitreihenprognosen. Gemessen werden Wh/Aufgabe, Leerlaufverbrauch, Latenz, Durchsatz, Genauigkeit und Reproduzierbarkeit. Alle nicht-personenbezogenen Ergebnisse und EUPL-1.2-Adapter werden FAIR-konform archiviert (Zenodo/CERN, Software Heritage).
+
+Antragsteller: Daniel Pohl (World Bank Eyes AeTHer, Detmold, Deutschland)
+ORCID: https://orcid.org/0009-0000-0152-1535 | Tel.: [Telefon vor Versand ergänzen]
+Web: https://www.WorldBankEyes.eu | E-Mail: [E-Mail eintragen]

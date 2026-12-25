@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0.0",
+  "event_id": "evt_01JHG8X9K2M4N6P8Q0R2",
+  "idempotency_key": "idem-nfc-pilot01-20261225T235000Z-0001",
+  "causation_id": null,
+  "correlation_id": "corr-photonic-pilot-01-run-001",
+  "timestamp_utc": "2026-12-25T23:50:00Z",
+  "stream_type": "EVENT_STREAM",
+  "plane": "control",
+  "pipeline_stage": "07_AUTHORIZE",
+  "room_id": "room:photonic-pilot-01",
+  "loop_id": "loop:mvp-validation-01",
+  "stoe_transition": {
+    "from_state": "registered",
+    "to_state": "active",
+    "expected_revision": 0,
+    "conflict_policy": "quarantine-on-conflict"
+  },
+  "actor_id": "actor:human:daniel-pohl",
+  "source_resource_id": "urn:nr:nfc-tag:trigger:proj-01",
+  "target_resource_id": "urn:nr:accelerator:photonic-module:pilot-01",
+  "action": "module.activate.request",
+  "otel": {
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "span_id": "00f067aa0ba902b7",
+    "parent_span_id": null,
+    "trace_flags": "01",
+    "service_name": "navi-on-core",
+    "instrumentation_scope": "neural-revolution.control/0.2.0"
+  },
+  "auth_context": {
+    "subject": "did:example:pilot-operator-01",
+    "credential_ref": "vc:urn:uuid:11111111-2222-4333-8444-555555555555",
+    "scopes": ["module:read", "pipeline:start-isolated"],
+    "approval_ref": null,
+    "attestation_result": {
+      "status": "verified",
+      "method": "fido2-webauthn",
+      "verifier_id": "urn:nr:service:auth-verifier:01",
+      "verified_at_utc": "2026-12-25T23:49:58Z",
+      "evidence_ref": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "payload_ref": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "delivery": {
+    "attempt": 1,
+    "max_attempts": 3,
+    "checkpoint_id": "cp_01JHG8X9",
+    "dlq_reason": null
+  },
+  "requires_human_approval": true
+}

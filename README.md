@@ -24,6 +24,37 @@ ttps://zesty-platypus-60c9e2.netlify.app/
 https://jovial-douhua-8f9805.netlify.app/
 https://radiant-bombolone-a14b51.netlify.app/#prinzip
 
+---
+
+## NEURAL REVOLUTION v0.2 – Universal Resource & Data Orchestration (Zusammenfassung)
+
+**Stand:** 25. Dezember 2026 · **Spezifikationspaket:** [`neural-revolution-v0.2/`](neural-revolution-v0.2/README.md) · **Leitprinzip:** *Steady Forward – 3 Steps Green (`ACTIVATE · SUMMON · BIND`), 3 Steps Evergreen (`BUILD · REFLECT · IMMORTALIZE`)*
+
+Die Architekturfassung **`v0.2`** bündelt die Infrastruktur-, Bare-Metal-, Datenpipeline-, Sicherheits- und Energieeffizienzkonzepte dieses Repositories in einer modularen, überprüfbaren Spezifikation:
+
+- **Klare Trennung von Trigger, Berechnung und Energie:** Passive NFC-/QR-Tags dienen als ressourcenarme Einstiegs- und Identifikations-Trigger (ohne eigene Batterie, aber mit aktivem Lesegerät). Echte Rechenleistung und Energie bleiben physische Ressourcen; *Free Steps for Green* zielt auf messbare Einsparungen (`Wh/Task`, Leerlaufverbrauch, redundante Transfers) statt unphysikalischer Annahmen.
+- **Drei getrennte Pipeline-Ebenen:** `Data Plane`, `Control Plane` und `Resource Plane` werden technisch und berechtigungstechnisch getrennt geführt.
+- **14 Kernmodule mit API-Contracts:** `GEOMETROPOLIS`, `SYMBOLMATRIX`, `NAVI_ON_CORE`, `CROSS_LINE`, `STELLARNET`, `DATA_LAKE_WELLENKERN`, `STRINGLAYNE`, `ADR / HPC`, `QUANTA_ORCHESTRA`, `PIXEL_WELLEN_STRUKTUR`, `SYNKRONOS`, `ECHOLOOP`, `BACKLINKS` und `CloneBots` (siehe [`02_CORE_MODULE_SPECIFICATIONS.md`](neural-revolution-v0.2/02_CORE_MODULE_SPECIFICATIONS.md)).
+- **Integration von `STOE-1.0`:** Die bereits in diesem Repository dokumentierte STOE-1.0-Semantik (ab Zeile 2971) wird als übergreifende Zustands- und Transformationsschicht eingebunden (`Rooms`, `Bridges`, `States`, `Transitions`, `Conflicts`, `Quarantine`, `Approval`, `BackLinks`).
+- **Strenge, validierte JSON-Schemas (`Draft 2020-12`):** [`resource.v2.json`](neural-revolution-v0.2/schemas/resource.v2.json) und [`event.v2.json`](neural-revolution-v0.2/schemas/event.v2.json) mit `additionalProperties: false`, typisierten Einheiten (`capacity`/`utilization`), Quoten, Retention-Policies, `idempotency_key`, `causation_id`, explizitem OpenTelemetry-Mapping und strukturiertem `attestation_result`.
+- **Offene Compliance-Aufgaben (transparent markiert):** Eigenständige `LICENSE`-Datei (`EUPL-1.2`-Volltext) im Repo-Root sowie geprüfte Drittanbieter-Lizenzmatrix für die eingebetteten Archive (siehe [`06_SECURITY_TRUST_AND_LICENSING.md`](neural-revolution-v0.2/06_SECURITY_TRUST_AND_LICENSING.md)).
+
+### Einstiegspunkte im Paket [`neural-revolution-v0.2/`](neural-revolution-v0.2/)
+
+| Dokument | Inhalt |
+| :--- | :--- |
+| [`README.md`](neural-revolution-v0.2/README.md) | Dokumentenbaum, Referenzprüfung & Changelog `v0.1 → v0.2` |
+| [`01_MASTER_ARCHITECTURE.md`](neural-revolution-v0.2/01_MASTER_ARCHITECTURE.md) | Invarianten, Planes, STOE-Rollentrennung & Konformitätsumfang |
+| [`02_CORE_MODULE_SPECIFICATIONS.md`](neural-revolution-v0.2/02_CORE_MODULE_SPECIFICATIONS.md) | API-Contracts (`MOD-01`..`MOD-14`), Fehlercodes & Idempotenz |
+| [`03_UNIVERSAL_RESOURCE_MODEL.md`](neural-revolution-v0.2/03_UNIVERSAL_RESOURCE_MODEL.md) | Ressourcenmodell, Einheiten, Quoten, Provenance & Retention |
+| [`04_UNIVERSAL_STREAMLINE_SPEC.md`](neural-revolution-v0.2/04_UNIVERSAL_STREAMLINE_SPEC.md) | 12-Stufen-Pipeline, OpenTelemetry-Mapping & Retry/Checkpoint/DLQ |
+| [`05_STOE_AND_AGENT_ORCHESTRATION.md`](neural-revolution-v0.2/05_STOE_AND_AGENT_ORCHESTRATION.md) | STOE-1.0-Mapping, Zustandsautomat & Agenten-Isolation |
+| [`06_SECURITY_TRUST_AND_LICENSING.md`](neural-revolution-v0.2/06_SECURITY_TRUST_AND_LICENSING.md) | Zero Trust, Attestation, SLSA/SBOM, DSGVO & Lizenzmatrix |
+| [`07_RESOURCE_GREEN_AND_ROADMAP.md`](neural-revolution-v0.2/07_RESOURCE_GREEN_AND_ROADMAP.md) | Quoten, Green-KPIs, 7-Phasen-Roadmap & MVP-Abnahmekriterien |
+| [`eu-application/Bewerbung_EU_DG_RTD_Chipmodul_3000z.txt`](neural-revolution-v0.2/eu-application/Bewerbung_EU_DG_RTD_Chipmodul_3000z.txt) | EU-DG-R&I-Kurzantrag (< 3.000 Zeichen) |
+
+---
+
 **Concept Paper**  
 **Analytisches Bare-Metal Data Center mit Connector-Layer, Evidence-basierten Daten-Lanes und Live-Synchronisation realer Internet-Infrastruktur**
 

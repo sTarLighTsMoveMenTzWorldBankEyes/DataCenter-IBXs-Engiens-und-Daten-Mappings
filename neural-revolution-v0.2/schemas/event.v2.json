@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neural-revolution.local/schemas/event.v2.json",
+  "title": "UniversalEventEnvelopeV2",
+  "description": "Versioned event envelope with idempotency, causation, STOE state metadata, attestation result, and explicit OpenTelemetry mapping.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "idempotency_key",
+    "timestamp_utc",
+    "stream_type",
+    "plane",
+    "room_id",
+    "actor_id",
+    "source_resource_id",
+    "target_resource_id",
+    "action",
+    "otel",
+    "auth_context",
+    "payload_ref",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "event_id": { "type": "string", "pattern": "^evt_[A-Za-z0-9_-]{8,64}$" },
+    "idempotency_key": { "type": "string", "minLength": 16, "maxLength": 128 },
+    "causation_id": { "type": ["string", "null"], "pattern": "^evt_[A-Za-z0-9_-]{8,64}$" },
+    "correlation_id": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "stream_type": {
+      "type": "string",
+      "enum": [
+        "CODE_STREAM", "DATA_STREAM", "META_STREAM", "EVENT_STREAM",
+        "AGENT_STREAM", "RESOURCE_STREAM", "NETWORK_STREAM",
+        "ENERGY_STREAM", "MEDIA_STREAM", "AUDIT_STREAM", "CONTROL_COMMAND"
+      ]
+    },
+    "plane": { "type": "string", "enum": ["data", "control", "resource"] },
+    "pipeline_stage": {
+      "type": "string",
+      "enum": [
+        "01_DISCOVER", "02_INGEST", "03_VALIDATE", "04_NORMALIZE",
+        "05_ENRICH", "06_CLASSIFY", "07_AUTHORIZE", "08_ROUTE",
+        "09_TRANSFORM", "10_DISTRIBUTE", "11_MONITOR", "12_PRESERVE"
+      ]
+    },
+    "room_id": { "type": "string", "pattern": "^room:[a-z0-9._-]+$" },
+    "loop_id": { "type": "string", "pattern": "^loop:[a-z0-9._-]+$" },
+    "stoe_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_state", "to_state", "expected_revision"],
+      "properties": {
+        "from_state": { "type": "string", "enum": ["registered", "active", "idle", "suspended", "quarantined", "retired"] },
+        "to_state": { "type": "string", "enum": ["registered", "active", "idle", "suspended", "quarantined", "retired"] },
+        "expected_revision": { "type": "integer", "minimum": 0 },
+        "conflict_policy": { "type": "string", "enum": ["optimistic-lock-reject", "quarantine-on-conflict"] }
+      }
+    },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "source_resource_id": { "type": "string", "pattern": "^urn:nr:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9._-]+$" },
+    "target_resource_id": { "type": "string", "pattern": "^urn:nr:[a-z0-9-]+:[a-z0-9-]+:[a-z0-9._-]+$" },
+    "action": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{2,80}$" },
+    "otel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace_id", "span_id", "trace_flags", "service_name", "instrumentation_scope"],
+      "properties": {
+        "trace_id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+        "span_id": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+        "parent_span_id": { "type": ["string", "null"], "pattern": "^[a-f0-9]{16}$" },
+        "trace_flags": { "type": "string", "pattern": "^[0-9a-f]{2}$" },
+        "service_name": { "type": "string", "minLength": 1 },
+        "instrumentation_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "auth_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "scopes", "attestation_result"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 1 },
+        "credential_ref": { "type": "string" },
+        "scopes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "approval_ref": { "type": ["string", "null"] },
+        "attestation_result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "method", "verifier_id", "verified_at_utc", "evidence_ref"],
+          "properties": {
+            "status": { "type": "string", "enum": ["verified", "failed", "unverified", "not-required"] },
+            "method": { "type": "string", "enum": ["fido2-webauthn", "tpm2-quote", "w3c-vc-vp", "mtls-cert", "none"] },
+            "verifier_id": { "type": "string", "minLength": 1 },
+            "verified_at_utc": { "type": "string", "format": "date-time" },
+            "evidence_ref": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+          }
+        }
+      }
+    },
+    "payload_ref": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attempt": { "type": "integer", "minimum": 1 },
+        "max_attempts": { "type": "integer", "minimum": 1 },
+        "checkpoint_id": { "type": "string" },
+        "dlq_reason": { "type": ["string", "null"] }
+      }
+    },
+    "requires_human_approval": { "type": "boolean" }
+  }
+}
